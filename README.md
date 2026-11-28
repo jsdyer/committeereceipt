@@ -6,6 +6,7 @@ Find the answer an MP requested in a hearing of the House of Commons Standing Co
 
 <!-- coolcode:guide -->
 Look up the tugboat challenge to find the roughly $193,000 on page 2 of the May 22 email. The department measured costs through March 31, and the reply came 71 days after the question.
+Hansard Lines provides the companion search for an exact phrase in House chamber debates.
 <!-- /coolcode:guide -->
 
 ## Collection and sources
