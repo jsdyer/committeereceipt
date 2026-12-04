@@ -303,3 +303,23 @@ footer {
     font-size: 1.02rem;
   }
 }
+.scope { line-height: 1.5; max-width: 80ch; }
+.examples { flex-wrap: wrap; padding: 1rem; background: #e4ece0; line-height: 1.45; }
+.examples strong { width: 100%; }
+.examples a { flex: 1 1 14rem; }
+.filters button {
+  background: transparent;
+  color: var(--green);
+  border: 1px solid #a2b0a2;
+  border-radius: 3px;
+  font: inherit;
+  cursor: pointer;
+  min-height: 2.6rem;
+  align-self: end;
+}
+.filters button:hover { background: #e4ece0; }
+@media (max-width: 760px) {
+  .filters button { grid-column: 1/-1; }
+  .examples { gap: .55rem; }
+  .dates { grid-template-columns: repeat(3, minmax(0, 1fr)); overflow-wrap: anywhere; }
+}

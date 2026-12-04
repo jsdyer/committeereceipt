@@ -1,7 +1,7 @@
 {
   "id": "committeereceipt",
   "title": "Committee Receipt",
-  "description": "Trace a question from a House of Commons hearing to the page where officials answered it.",
+  "description": "See what MPs asked and how witnesses answered, with links to the exact hearing exchange or written reply.",
   "category": "explorers",
   "tags": [
     "Parliament",
@@ -9,7 +9,10 @@
     "committee evidence",
     "procurement",
     "Phoenix",
-    "written answers"
+    "written answers",
+    "ArriveCAN",
+    "Canada Post",
+    "oral testimony"
   ],
   "icon": "landmark",
   "url": "/committeereceipt/",
@@ -18,10 +21,10 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "House of Commons transcripts and written follow-ups trace nine questions at four Government Operations hearings from March to May 2020.",
+    "detail": "Selected House Government Operations hearings in 2020 and 2022–2026 include 13 written replies, seven spoken answers and one question without a located reply.",
     "probes": [
       {
-        "label": "Collection reviewed",
+        "label": "Latest additions reviewed",
         "url": "https://coolcode.ca/committeereceipt/receipts.json",
         "path": [
           "reviewed"

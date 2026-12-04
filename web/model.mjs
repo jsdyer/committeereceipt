@@ -17,17 +17,31 @@ function plain(s) {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
 }
-export function filterCases(cases, query, status, meeting) {
+export const kinds = {
+  spoken: "In the hearing",
+  written: "Written follow-up",
+  missing: "No match located",
+};
+export const kind = (c) => c.spoken ? "spoken" : c.document ? "written" : "missing";
+export const session = (c) => c.transcript.split("/en/")[1].split("/")[0];
+export const hearingKey = (c) => session(c) + "/" + c.meeting;
+
+export function filterCases(cases, query, status, meeting, year, source) {
   const words = plain(query).trim().split(/\s+/);
   return cases.filter((c) => {
     if (
       (status && status !== c.status) ||
-      (meeting && Number(meeting) !== c.meeting)
+      (meeting && hearingKey(c) !== meeting) ||
+      (year && !c.hearing.startsWith(year)) ||
+      (source && kind(c) !== source)
     )
       return false;
     const text = plain(
       [
         c.title,
+        c.respondent,
+        kinds[kind(c)],
+        session(c),
         c.speaker,
         c.organization,
         c.question,

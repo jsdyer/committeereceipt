@@ -1,7 +1,259 @@
 {
-  "reviewed": "2026-11-19",
-  "period": "March 12 to May 29, 2020 hearings",
+  "reviewed": "2026-12-04",
+  "period": "Selected hearings in 2020 and 2022–2026",
   "cases": [
+    {
+      "id": "budget-timing",
+      "title": "How much of the budget was in the estimates?",
+      "speaker": "John-Paul Danko",
+      "organization": "Office of the Parliamentary Budget Officer",
+      "meeting": 42,
+      "hearing": "2026-05-28",
+      "transcript": "https://www.ourcommons.ca/DocumentViewer/en/45-1/OGGO/meeting-42/evidence#Int-13529439",
+      "question": "Does moving the federal budget to the fall make it easier to see planned spending in the estimates?",
+      "status": "figure",
+      "answer": "Govindadeva Bernier said the main estimates already included $14 billion in budget measures, roughly 70–72% of the planned amount that year. A further $3.7 billion in supplementary estimates brought the share close to 90%.",
+      "period": "Federal budget measures for 2026–27 as of the hearing. Inclusion in the estimates shows spending plans. Actual payments can differ.",
+      "reply": null,
+      "document": null,
+      "page": null,
+      "extra": [],
+      "reviewed": "2026-12-04",
+      "spoken": "https://www.ourcommons.ca/DocumentViewer/en/45-1/OGGO/meeting-42/evidence#Int-13529471",
+      "respondent": "Govindadeva Bernier",
+      "locator": "Both links open the official evidence for this hearing. The summary paraphrases the exchange."
+    },
+    {
+      "id": "oas-growth",
+      "title": "What drives Old Age Security costs?",
+      "speaker": "Marie-Hélène Gaudreau",
+      "organization": "Office of the Parliamentary Budget Officer",
+      "meeting": 42,
+      "hearing": "2026-05-28",
+      "transcript": "https://www.ourcommons.ca/DocumentViewer/en/45-1/OGGO/meeting-42/evidence#Int-13529015",
+      "question": "Beyond the growing number of older Canadians, what drives projected Old Age Security spending?",
+      "status": "explanation",
+      "answer": "Caroline Nicol pointed to inflation. Benefits rise with prices, so spending can grow even if the number of recipients stays the same. She illustrated the projection with roughly 2% inflation and annual growth of around 3.5% or less in the population aged 65 and over.",
+      "period": "An illustration of spending growth through the end of the decade. The rates are assumptions.",
+      "reply": null,
+      "document": null,
+      "page": null,
+      "extra": [],
+      "reviewed": "2026-12-04",
+      "spoken": "https://www.ourcommons.ca/DocumentViewer/en/45-1/OGGO/meeting-42/evidence#Int-13529043",
+      "respondent": "Caroline Nicol",
+      "locator": "Both links open the official evidence for this hearing. The summary paraphrases the exchange."
+    },
+    {
+      "id": "world-cup",
+      "title": "How was World Cup spending classified?",
+      "speaker": "Jeremy Patzer",
+      "organization": "Office of the Parliamentary Budget Officer",
+      "meeting": 42,
+      "hearing": "2026-05-28",
+      "transcript": "https://www.ourcommons.ca/DocumentViewer/en/45-1/OGGO/meeting-42/evidence#Int-13529647",
+      "question": "How should the remaining federal FIFA World Cup funding be classified after setting aside the capital portion?",
+      "status": "explanation",
+      "answer": "Govindadeva Bernier expected most of the balance to count as operating costs. Examples included expedited visas and work by several federal agencies. He gave no exact split.",
+      "period": "Planned federal funding for the 2026 tournament, discussed in May 2026.",
+      "reply": null,
+      "document": null,
+      "page": null,
+      "extra": [],
+      "reviewed": "2026-12-04",
+      "spoken": "https://www.ourcommons.ca/DocumentViewer/en/45-1/OGGO/meeting-42/evidence#Int-13529653",
+      "respondent": "Govindadeva Bernier",
+      "locator": "Both links open the official evidence for this hearing. The summary paraphrases the exchange."
+    },
+    {
+      "id": "postal-jobs",
+      "title": "How many postal jobs could be lost?",
+      "speaker": "Kelly Block",
+      "organization": "Public Services and Procurement Canada",
+      "meeting": 39,
+      "hearing": "2026-05-05",
+      "transcript": "https://www.ourcommons.ca/DocumentViewer/en/45-1/OGGO/meeting-39/evidence#Int-13496542",
+      "question": "How many Canada Post workers would face layoffs under the transformation plan?",
+      "status": "unavailable",
+      "answer": "Minister Joël Lightbound declined to give a count, citing Canada Post’s control over operations. Later in the exchange he said he expected most workforce reductions to come through attrition. The number raised by the MP was not confirmed by the minister here.",
+      "period": "Prospective staffing changes under discussion in May 2026.",
+      "reply": null,
+      "document": null,
+      "page": null,
+      "extra": [
+        {
+          "label": "Later comment on attrition",
+          "url": "https://www.ourcommons.ca/DocumentViewer/en/45-1/OGGO/meeting-39/evidence#Int-13496570"
+        }
+      ],
+      "reviewed": "2026-12-04",
+      "spoken": "https://www.ourcommons.ca/DocumentViewer/en/45-1/OGGO/meeting-39/evidence#Int-13496548",
+      "respondent": "Joël Lightbound",
+      "locator": "Both links open the official evidence for this hearing. The summary paraphrases the exchange."
+    },
+    {
+      "id": "consulting-contracts",
+      "title": "Management consulting contracts",
+      "speaker": "John-Paul Danko",
+      "organization": "Public Services and Procurement Canada",
+      "meeting": 39,
+      "hearing": "2026-05-05",
+      "transcript": "https://www.ourcommons.ca/DocumentViewer/en/45-1/OGGO/meeting-39/evidence#Int-13496612",
+      "question": "What kinds of consultants does the government use, and how does it decide whether to hire outside help?",
+      "status": "figure",
+      "answer": "Joël Lightbound described engineering, architecture and construction as major uses. He reported a 36% year-over-year fall in management consulting contract counts at his department and a 75% drop at Shared Services Canada. This part of the answer gives no detailed mix by profession.",
+      "period": "Annual changes in contract counts. The minister did not specify the comparison years or the change in dollars in this passage.",
+      "reply": null,
+      "document": null,
+      "page": null,
+      "extra": [],
+      "reviewed": "2026-12-04",
+      "spoken": "https://www.ourcommons.ca/DocumentViewer/en/45-1/OGGO/meeting-39/evidence#Int-13496621",
+      "respondent": "Joël Lightbound",
+      "locator": "Both links open the official evidence for this hearing. The summary paraphrases the exchange."
+    },
+    {
+      "id": "postal-parcels",
+      "title": "Why did Canada Post lose parcel business?",
+      "speaker": "Alexandre Boulerice",
+      "organization": "Public Services and Procurement Canada",
+      "meeting": 10,
+      "hearing": "2025-10-23",
+      "transcript": "https://www.ourcommons.ca/DocumentViewer/en/45-1/OGGO/meeting-10/evidence#Int-13193140",
+      "question": "Why had Canada Post lost ground in parcel delivery?",
+      "status": "explanation",
+      "answer": "Joël Lightbound pointed to limited flexibility for weekend deliveries as one possible reason. He argued that customers expected faster service and said he hoped labour negotiations would help the corporation compete.",
+      "period": "The minister’s explanation in October 2025. The exchange gives no estimate of how much of the decline weekend service could explain.",
+      "reply": null,
+      "document": null,
+      "page": null,
+      "extra": [],
+      "reviewed": "2026-12-04",
+      "spoken": "https://www.ourcommons.ca/DocumentViewer/en/45-1/OGGO/meeting-10/evidence#Int-13193142",
+      "respondent": "Joël Lightbound",
+      "locator": "Both links open the official evidence for this hearing. The summary paraphrases the exchange."
+    },
+    {
+      "id": "arrivecan-prototype",
+      "title": "The early ArriveCAN budget",
+      "speaker": "Jenica Atwin",
+      "organization": "Cameron MacDonald, appearing as an individual",
+      "meeting": 105,
+      "hearing": "2024-02-22",
+      "transcript": "https://www.ourcommons.ca/DocumentViewer/en/44-1/OGGO/meeting-105/evidence#Int-12599225",
+      "question": "What budget did the team start with, and why did the scope grow?",
+      "status": "figure",
+      "answer": "Cameron MacDonald recalled about $50,000 to digitize a form and about $400,000 for a mobile app prototype. He described changing requirements as more participants joined.",
+      "period": "Two early project scopes recalled in 2024. Neither figure represents the full cost of operating ArriveCAN.",
+      "reply": null,
+      "document": null,
+      "page": null,
+      "extra": [],
+      "reviewed": "2026-12-04",
+      "spoken": "https://www.ourcommons.ca/DocumentViewer/en/44-1/OGGO/meeting-105/evidence#Int-12599226",
+      "respondent": "Cameron MacDonald",
+      "locator": "Both links open the official evidence for this hearing. The summary paraphrases the exchange."
+    },
+    {
+      "id": "minister-guide",
+      "title": "Which guide for ministers?",
+      "speaker": "Kelly Block",
+      "organization": "Privy Council Office",
+      "meeting": 75,
+      "hearing": "2023-06-21",
+      "transcript": "https://www.ourcommons.ca/DocumentViewer/en/44-1/OGGO/meeting-75/evidence#Int-12312602",
+      "question": "Could the office supply the historical government policy document the witness mentioned?",
+      "status": "explanation",
+      "answer": "The office directed the committee to the English and French catalogue entries for the federal guide Accountable Government.",
+      "period": "Editions covering 2006–2011.",
+      "reply": null,
+      "document": "https://www.ourcommons.ca/content/Committee/441/OGGO/WebDoc/WD12563356/12563356/PrivyCouncilOffice-2023-06-21-Combined-e.pdf#page=1",
+      "page": 1,
+      "extra": [
+        {
+          "label": "Guide for ministers · federal catalogue",
+          "url": "https://publications.gc.ca/site/eng/9.506322/publication.html"
+        }
+      ],
+      "reviewed": "2026-12-04",
+      "locator": "See the response under Accountable Government Document."
+    },
+    {
+      "id": "immigration-it",
+      "title": "Immigration IT staffing and consulting costs",
+      "speaker": "Jenny Kwan",
+      "organization": "Immigration, Refugees and Citizenship Canada",
+      "meeting": 53,
+      "hearing": "2023-02-15",
+      "transcript": "https://www.ourcommons.ca/DocumentViewer/en/44-1/OGGO/meeting-53/evidence#Int-12064616",
+      "question": "How did the department’s IT workforce and contracting spending change over five years?",
+      "status": "figure",
+      "answer": "The department counted 356 people in its computer systems and IT classifications in February 2018 and 651 in February 2023. Its combined IT and management consulting spending rose from $39.6 million to $105.3 million across the fiscal years labelled 2018 and 2022.",
+      "period": "February headcounts and annual consulting spending cover different intervals. The spending category includes management consulting. Page 1 separately reports full-time equivalents.",
+      "reply": null,
+      "document": "https://www.ourcommons.ca/content/Committee/441/OGGO/WebDoc/WD12418565/12418565/DepartmentOfCitizenshipAndImmigration-NumberOfITServantsHired-b.pdf#page=2",
+      "page": 2,
+      "extra": [],
+      "reviewed": "2026-12-04",
+      "locator": "See the two English tables on page 2."
+    },
+    {
+      "id": "ombudsman-recommendations",
+      "title": "How many procurement recommendations?",
+      "speaker": "Michael Barrett",
+      "organization": "Office of the Procurement Ombudsman",
+      "meeting": 52,
+      "hearing": "2023-02-13",
+      "transcript": "https://www.ourcommons.ca/DocumentViewer/en/44-1/OGGO/meeting-52/evidence#Int-12056554",
+      "question": "How many recommendations had the ombudsman made to government during his term?",
+      "status": "figure",
+      "answer": "The office reported 77 recommendations from 14 reviews of procurement practices and six from ten complaint reviews. Together those make 83 recommendations. The reply does not say how many recommendations departments implemented.",
+      "period": "From Alexander Jeglic’s appointment in April 2018 to the February 2023 reply. The figures span the office’s work beyond the McKinsey study.",
+      "reply": "2023-02-17",
+      "document": "https://www.ourcommons.ca/content/Committee/441/OGGO/WebDoc/WD12258919/12258919/OfficeOfTheProcurementOmbudsman-2023-02-17-e.pdf#page=5",
+      "page": 5,
+      "extra": [],
+      "reviewed": "2026-12-04",
+      "locator": "The email on page 1 dates the reply to question 2. The tables on page 5 give both counts."
+    },
+    {
+      "id": "ssc-outsourcing",
+      "title": "In-house or contracted IT services?",
+      "speaker": "Gord Johns",
+      "organization": "Shared Services Canada",
+      "meeting": 38,
+      "hearing": "2022-11-14",
+      "transcript": "https://www.ourcommons.ca/DocumentViewer/en/44-1/OGGO/meeting-38/evidence#Int-11912009",
+      "question": "What share of services for other departments came from staff versus outside contracts?",
+      "status": "unavailable",
+      "answer": "Shared Services Canada said it could not give the requested breakdown by service and department. It described using temporary specialists when projects needed more people for a limited time.",
+      "period": "Service delivery arrangements discussed during the ArriveCAN study. No percentage or reporting window was supplied.",
+      "reply": null,
+      "document": "https://www.ourcommons.ca/content/Committee/441/OGGO/WebDoc/WD12170571/12170571/SharedServicesCanada-e.pdf#page=1",
+      "page": 1,
+      "extra": [],
+      "reviewed": "2026-12-04",
+      "locator": "Question 2 starts on page 1 and the response continues on page 2."
+    },
+    {
+      "id": "ssc-languages",
+      "title": "Bilingual hiring and the IT workforce",
+      "speaker": "Julie Vignola",
+      "organization": "Shared Services Canada",
+      "meeting": 38,
+      "hearing": "2022-11-14",
+      "transcript": "https://www.ourcommons.ca/DocumentViewer/en/44-1/OGGO/meeting-38/evidence#Int-11911967",
+      "question": "Would easing bilingual requirements help recruit more IT staff?",
+      "status": "explanation",
+      "answer": "The department defended bilingual capacity and described language training. It reported spending $4 million on training for more than 1,700 employees in 2021–22. It did not estimate how changing requirements would affect recruitment.",
+      "period": "The training figures cover the department in fiscal 2021–22. They do not measure new IT hires.",
+      "reply": null,
+      "document": "https://www.ourcommons.ca/content/Committee/441/OGGO/WebDoc/WD12170571/12170571/SharedServicesCanada-e.pdf#page=1",
+      "page": 1,
+      "extra": [],
+      "reviewed": "2026-12-04",
+      "locator": "Question 1 on page 1 gives the department’s position."
+    },
     {
       "id": "tugboat-legal-costs",
       "title": "Tugboat challenge legal costs",
@@ -23,7 +275,8 @@
           "label": "Appendix 3 in English · p. 1",
           "url": "https://www.ourcommons.ca/content/Committee/431/OGGO/WebDoc/WD10816724/431_OGGO_reldoc_PDF/DepartmentOfPublicWorksAndGovernmentServices-3-b.pdf#page=1"
         }
-      ]
+      ],
+      "reviewed": "2026-11-19"
     },
     {
       "id": "phoenix-pay-pods",
@@ -46,7 +299,8 @@
           "label": "Dated covering email · p. 1",
           "url": "https://www.ourcommons.ca/content/Committee/431/OGGO/WebDoc/WD10816721/431_OGGO_reldoc_PDF/DepartmentOfPublicWorksAndGovernmentServices-b.pdf#page=1"
         }
-      ]
+      ],
+      "reviewed": "2026-11-19"
     },
     {
       "id": "home-office-equipment",
@@ -64,7 +318,8 @@
       "document": "https://www.ourcommons.ca/content/Committee/431/OGGO/WebDoc/WD10812191/431_OGGO_reldoc_PDF/2020-05-08_OGGO_Follow-Ups-GovernmentResponsetotheCOVID-19Pandemic-PublicServants-e.pdf#page=4",
       "page": 4,
       "locator": "Question 4, final paragraph under Response.",
-      "extra": []
+      "extra": [],
+      "reviewed": "2026-11-19"
     },
     {
       "id": "paper-tax-returns",
@@ -82,7 +337,8 @@
       "document": "https://www.ourcommons.ca/content/Committee/431/OGGO/WebDoc/WD10820351/431_OGGO_reldoc_PDF/CanadaRevenueAgency-e.pdf#page=3",
       "page": 3,
       "locator": "Question 1, CRA response, continuing on PDF page 4.",
-      "extra": []
+      "extra": [],
+      "reviewed": "2026-11-19"
     },
     {
       "id": "cerb-eligibility",
@@ -113,7 +369,8 @@
           "label": "ESDC follow-up · p. 1",
           "url": "https://www.ourcommons.ca/content/Committee/431/OGGO/WebDoc/WD10802692/431_OGGO_reldoc_PDF/DepartmentOfEmploymentAndSocialDevelopment-b.pdf#page=1"
         }
-      ]
+      ],
+      "reviewed": "2026-11-19"
     },
     {
       "id": "rent-relief",
@@ -131,7 +388,8 @@
       "document": "https://www.ourcommons.ca/content/Committee/431/OGGO/WebDoc/WD10802696/431_OGGO_reldoc_PDF/OfficeOfTheParliementaryBudgetOfficer-e.pdf#page=3",
       "page": 3,
       "locator": "Supplementary Responses, Mr. Barsalou-Duval, paragraphs below eligibility criteria.",
-      "extra": []
+      "extra": [],
+      "reviewed": "2026-11-19"
     },
     {
       "id": "household-debt",
@@ -149,7 +407,8 @@
       "document": "https://www.ourcommons.ca/content/Committee/431/OGGO/WebDoc/WD10802696/431_OGGO_reldoc_PDF/OfficeOfTheParliementaryBudgetOfficer-e.pdf#page=4",
       "page": 4,
       "locator": "Supplementary Responses, Mr. Kusmierczyk, first sentence of answer.",
-      "extra": []
+      "extra": [],
+      "reviewed": "2026-11-19"
     },
     {
       "id": "subnational-debt",
@@ -167,7 +426,8 @@
       "document": "https://www.ourcommons.ca/content/Committee/431/OGGO/WebDoc/WD10802696/431_OGGO_reldoc_PDF/OfficeOfTheParliementaryBudgetOfficer-e.pdf#page=2",
       "page": 2,
       "locator": "Supplementary Responses, Mr. McCauley, paragraphs on the February baseline.",
-      "extra": []
+      "extra": [],
+      "reviewed": "2026-11-19"
     },
     {
       "id": "cra-call-centres",
@@ -185,7 +445,8 @@
       "document": "https://www.ourcommons.ca/content/Committee/431/OGGO/WebDoc/WD10820351/431_OGGO_reldoc_PDF/CanadaRevenueAgency-e.pdf#page=5",
       "page": 5,
       "locator": "Question 2, CRA response, second paragraph, continuing on PDF page 6.",
-      "extra": []
+      "extra": [],
+      "reviewed": "2026-11-19"
     }
   ]
 }

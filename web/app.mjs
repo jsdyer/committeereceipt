@@ -1,4 +1,4 @@
-import { elapsed, filterCases, statuses } from "./model.mjs";
+import { elapsed, filterCases, statuses, kinds, kind, session, hearingKey } from "./model.mjs";
 const $ = (id) => document.getElementById(id);
 const make = (tag, text, cls) => {
   const n = document.createElement(tag);
@@ -34,12 +34,12 @@ function drawReceipt(c) {
     );
     return;
   }
-  const status = make("p", statuses[c.status], "status " + c.status);
+  const status = make("p", kinds[kind(c)] + " · " + statuses[c.status], "status " + c.status);
   const head = make("div", undefined, "detail-head");
   head.append(status, link("Link to exchange", "#" + c.id));
   const days = elapsed(c.hearing, c.reply);
   const dates = make("dl", undefined, "dates");
-  for (const [k, v] of [
+  for (const [k, v] of c.spoken ? [["Hearing", pretty(c.hearing)], ["Answered by", c.respondent], ["Source", "Oral testimony"]] : [
     ["Question asked", pretty(c.hearing)],
     [
       "Reply dated",
@@ -54,13 +54,14 @@ function drawReceipt(c) {
   out.append(
     head,
     make("h2", c.title),
-    make("p", c.speaker + " · " + c.organization, "byline"),
+    make("p", "Asked by " + c.speaker + " · " + c.organization, "byline"),
+    make("p", "OGGO · Parliament and session " + session(c) + " · Meeting " + c.meeting, "meta"),
     dates,
     make("h3", "Question"),
     make("p", c.question),
     make(
       "h3",
-      c.status === "unlocated" ? "Public record reviewed" : "Written follow-up",
+      c.spoken ? "Answer in the hearing" : c.status === "unlocated" ? "Public record reviewed" : "Written follow-up",
     ),
     make("p", c.answer),
     make("h3", "Period covered"),
@@ -69,12 +70,13 @@ function drawReceipt(c) {
   const source = make("div", undefined, "documents");
   source.append(
     make("h3", "Read the record"),
-    link("Hearing transcript · meeting " + c.meeting, c.transcript),
+    link("MP’s question · transcript", c.transcript),
   );
+  if (c.spoken) source.append(link("Witness’s answer · transcript", c.spoken));
   if (c.document)
     source.append(link("Written reply · PDF p. " + c.page, c.document));
   for (const more of c.extra) source.append(link(more.label, more.url));
-  source.append(make("p", c.locator, "meta"));
+  source.append(make("p", c.locator + " Reviewed " + pretty(c.reviewed) + ".", "meta"));
   out.append(source);
 }
 function draw() {
@@ -83,6 +85,8 @@ function draw() {
     $("search").value,
     $("outcome").value,
     $("meeting").value,
+    $("year").value,
+    $("kind").value,
   );
   if (!filtered.some((c) => c.id === selected))
     selected = filtered[0]?.id || "";
@@ -95,7 +99,7 @@ function draw() {
     a.className = "record";
     if (c.id === selected) a.setAttribute("aria-current", "true");
     a.append(
-      make("span", statuses[c.status], "small " + c.status),
+      make("span", kinds[kind(c)] + " · " + statuses[c.status], "small " + c.status),
       make("strong", c.title),
       make("span", c.speaker + " · " + pretty(c.hearing), "brief"),
     );
@@ -106,42 +110,78 @@ function draw() {
       history.replaceState(null, "", "#" + c.id);
       draw();
       if (matchMedia("(max-width:760px)").matches)
-        $("receipt").scrollIntoView();
+        focusReceipt();
       else $("records").querySelector("[aria-current]").focus();
     };
     list.append(a);
   }
   drawReceipt(filtered.find((c) => c.id === selected));
 }
-window.addEventListener("hashchange", () => {
-  if (!data?.cases.some((c) => c.id === location.hash.slice(1))) return;
-  selected = location.hash.slice(1);
-  $("search").value = "";
-  $("outcome").value = "";
-  $("meeting").value = "";
+function focusReceipt() {
+  $("receipt").focus({ preventScroll: true });
+  $("receipt").scrollIntoView({ block: "start" });
+}
+function hearings() {
+  const select = $("meeting");
+  const previous = select.value;
+  select.length = 1;
+  const seen = new Set();
+  for (const c of data.cases) {
+    const key = hearingKey(c);
+    if (seen.has(key) || !c.hearing.startsWith($("year").value)) continue;
+    seen.add(key);
+    select.append(new Option(pretty(c.hearing) + " · No. " + c.meeting, key));
+  }
+  select.value = seen.has(previous) ? previous : "";
+}
+function reset(id = "") {
+  for (const key of ["search", "year", "outcome", "kind", "meeting"]) $(key).value = "";
+  selected = id;
+  hearings();
   draw();
-});
+}
+function followLink() {
+  const id = location.hash.slice(1);
+  if (!data?.cases.some((c) => c.id === id)) return;
+  reset(id);
+  $("records").querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" });
+  focusReceipt();
+}
+window.addEventListener("hashchange", followLink);
 try {
   const response = await fetch("./receipts.json");
   if (!response.ok) throw Error();
   data = await response.json();
-  const hearings = [
-    ...new Map(data.cases.map((c) => [c.meeting, c.hearing])),
-  ].sort((a, b) => a[0] - b[0]);
-  $("coverage").textContent =
-    data.period +
-    " · " +
-    hearings.length +
-    " hearings · reviewed " +
-    pretty(data.reviewed);
-  for (const [k, v] of Object.entries(statuses))
-    $("outcome").append(new Option(v, k));
-  for (const [k, v] of hearings)
-    $("meeting").append(new Option("Meeting " + k + " · " + pretty(v), k));
-  $("search").oninput = draw;
-  $("outcome").onchange = draw;
-  $("meeting").onchange = draw;
+  data.cases.sort((a,b) => b.hearing.localeCompare(a.hearing));
+  const years = [...new Set(data.cases.map(c => c.hearing.slice(0,4)))];
+  $("coverage").textContent = data.cases.length + " selected questions · " +
+    new Set(data.cases.map(hearingKey)).size + " hearings · " + [...years].reverse().join(", ");
+  for (const y of years) $("year").append(new Option(y, y));
+  for (const [k, v] of Object.entries(statuses)) $("outcome").append(new Option(v, k));
+  for (const [k, v] of Object.entries(kinds)) {
+    const n = data.cases.filter(c => kind(c) === k).length;
+    $("kind").append(new Option(v + " (" + n + ")", k));
+  }
+  function changed() {
+    selected = "";
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    draw();
+    $("records").scrollTop = 0;
+  }
+  $("search").oninput = changed;
+  $("outcome").onchange = $("meeting").onchange = $("kind").onchange = changed;
+  $("year").onchange = () => { hearings(); changed(); };
+  $("reset").onclick = () => {
+    reset();
+    changed();
+    $("search").focus();
+  };
+  for (const a of document.querySelectorAll(".examples a")) {
+    a.onclick = () => { if (location.hash === a.hash) followLink(); };
+  }
+  hearings();
   draw();
+  if (location.hash) followLink();
 } catch {
   $("coverage").textContent =
     "The records could not load. Please reload the page.";

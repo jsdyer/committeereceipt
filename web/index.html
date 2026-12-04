@@ -18,14 +18,22 @@
       </nav>
       <div class="mast">
         <h1>{{TITLE}}</h1>
-        <p>Follow a question from the committee room to the written answer.</p>
+        <p>What did an MP ask, and what answer did they get? Read a short summary, then check the exact exchange in the transcript or the page of a later written reply.</p>
       </div>
     </header>
     <main>
       <div class="intro">
-        <p>House of Commons · Government Operations and Estimates</p>
+        <p>Canadian House of Commons · Government Operations and Estimates (OGGO)</p>
         <p id="coverage">Loading reviewed records…</p>
       </div>
+      <p class="scope">The 2024–2026 examples link to answers spoken in the hearing. The 2020, 2022 and 2023 examples trace written follow-ups, including one question where we could not locate a reply. We select individual exchanges, so many hearings and all of 2021 are absent.</p>
+      <nav class="examples" aria-label="Try an example">
+        <strong>Start with a question</strong>
+        <a href="#budget-timing">How much of the budget appeared in the estimates?</a>
+        <a href="#postal-parcels">Why did Canada Post lose parcel business?</a>
+        <a href="#ombudsman-recommendations">How many procurement recommendations did the ombudsman make?</a>
+        <a href="#tugboat-legal-costs">What did a tugboat dispute cost?</a>
+      </nav>
       <section class="filters" aria-label="Filter records">
         <label
           >Find an exchange<input
@@ -33,7 +41,9 @@
             type="search"
             placeholder="Search a topic, MP, department or figure" /></label
         ><label
-          >Written outcome<select id="outcome">
+          >Hearing year<select id="year"><option value="">All years</option></select></label>
+        <label>Answer source<select id="kind"><option value="">All sources</option></select></label>
+        <label>Outcome<select id="outcome">
             <option value="">All outcomes</option>
           </select></label
         ><label
@@ -41,6 +51,7 @@
             <option value="">All hearings</option>
           </select></label
         >
+        <button id="reset" type="button">Clear filters</button>
       </section>
       <div class="workspace">
         <section class="index" aria-label="Exchange index">
@@ -48,7 +59,7 @@
           <div id="records"></div>
         </section>
         <article
-          id="receipt"
+          id="receipt" tabindex="-1"
           aria-label="Selected exchange"
           aria-live="polite"
         ></article>
@@ -57,7 +68,7 @@
         <summary>How these exchanges were matched</summary>
         <p>
           Each record starts at an individual intervention in the official
-          transcript. A dated cover email or letter establishes the reply
+          transcript. For spoken answers, both links lead to remarks in that hearing. Those entries make no claim about later correspondence. For written answers, a dated cover email or letter establishes the reply
           interval. Some PDFs give only the hearing date. Their reply date stays
           unknown. The measurement period describes the figure, estimate or
           situation cited.
@@ -66,9 +77,10 @@
           A reply can explicitly say that a figure was unavailable, or explain a
           situation without supplying the requested number. “No public reply
           located” records the result of a scoped search as of the review date.
-          Correspondence outside the cited material may exist.
+          Correspondence outside the cited material may exist. The counts describe only the examples selected here and cannot establish a response rate.
         </p>
       </details>
+    <p><a href="https://www.ourcommons.ca/committees/en/OGGO/Meetings">Browse the committee’s full meeting list</a> for other dates and transcripts. <a href="./receipts.json">Download this selection (JSON)</a>.</p>
     <p><a href="https://coolcode.ca/hansardlines/">Find a phrase in House debates</a> to see which speaker used it and read the original intervention. Committee evidence and chamber debate have separate transcripts.</p></main>
     <footer>
       <a href="https://coolcode.ca/evidencelab/"
