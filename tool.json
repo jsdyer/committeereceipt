@@ -1,7 +1,7 @@
 {
   "id": "committeereceipt",
   "title": "Committee Receipt",
-  "description": "See what MPs asked and how witnesses answered, with links to the exact hearing exchange or written reply.",
+  "description": "Read selected questions from MPs and trace the answers. Search a larger directory of House committee meetings by subject, year and committee.",
   "category": "explorers",
   "tags": [
     "Parliament",
@@ -12,7 +12,14 @@
     "written answers",
     "ArriveCAN",
     "Canada Post",
-    "oral testimony"
+    "oral testimony",
+    "ATIP",
+    "VIA Rail",
+    "Rogers",
+    "Google",
+    "committee transcripts",
+    "Bank of Canada",
+    "consumer pricing"
   ],
   "icon": "landmark",
   "url": "/committeereceipt/",
@@ -21,7 +28,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Selected House Government Operations hearings in 2020 and 2022–2026 include 13 written replies, seven spoken answers and one question without a located reply.",
+    "detail": "Reviewed questions link to testimony and written replies. A separate dated index lists meetings with English evidence links across 25 House committees.",
     "probes": [
       {
         "label": "Latest additions reviewed",
@@ -35,6 +42,20 @@
           ],
           "measure": "length",
           "unit": "exchanges"
+        }
+      },
+      {
+        "label": "House meeting lists checked",
+        "url": "https://coolcode.ca/committeereceipt/meetings.json",
+        "path": [
+          "checked"
+        ],
+        "count_at": {
+          "path": [
+            "meetings"
+          ],
+          "measure": "length",
+          "unit": "transcripts"
         }
       }
     ]

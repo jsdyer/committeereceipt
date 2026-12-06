@@ -14,7 +14,7 @@
     <header>
       <nav>
         <a href="https://coolcode.ca/">CoolCode</a><span>/</span
-        ><span>Parliamentary records</span>
+        ><span>Parliamentary records</span><a href="./exchanges/">All summaries</a><a href="./hearings/">Find a transcript</a>
       </nav>
       <div class="mast">
         <h1>{{TITLE}}</h1>
@@ -22,16 +22,17 @@
       </div>
     </header>
     <main>
-      <div class="intro">
-        <p>Canadian House of Commons · Government Operations and Estimates (OGGO)</p>
-        <p id="coverage">Loading reviewed records…</p>
+      <div class="paths">
+        <div><strong>@count@ reviewed questions</strong><p id="coverage">Selected exchanges with source links</p><a href="./exchanges/">Read all summaries</a></div>
+        <div><strong>@total@ meeting transcripts</strong><p>Search official meeting subjects across @committees@ committees, including thousands of hearings beyond our selections.</p><a href="./hearings/">Search the larger directory →</a></div>
       </div>
-      <p class="scope">The 2024–2026 examples link to answers spoken in the hearing. The 2020, 2022 and 2023 examples trace written follow-ups, including one question where we could not locate a reply. We select individual exchanges, so many hearings and all of 2021 are absent.</p>
       <nav class="examples" aria-label="Try an example">
         <strong>Start with a question</strong>
-        <a href="#budget-timing">How much of the budget appeared in the estimates?</a>
-        <a href="#postal-parcels">Why did Canada Post lose parcel business?</a>
-        <a href="#ombudsman-recommendations">How many procurement recommendations did the ombudsman make?</a>
+        <a href="#week-of-email">How many pages can a week of email generate?</a>
+        <a href="#via-track">Why can’t VIA simply add a train?</a>
+        <a href="#youtube-scam-revenue">Did Google put a number on scam ad revenue?</a>
+        <a href="#ten-dollar-internet">What did $10 internet buy?</a>
+        <a href="#bargain-shoppers">Do bargain hunters keep prices down for everyone?</a>
         <a href="#tugboat-legal-costs">What did a tugboat dispute cost?</a>
       </nav>
       <section class="filters" aria-label="Filter records">
@@ -42,6 +43,7 @@
             placeholder="Search a topic, MP, department or figure" /></label
         ><label
           >Hearing year<select id="year"><option value="">All years</option></select></label>
+        <label>Committee<select id="committee"><option value="">All committees</option></select></label>
         <label>Answer source<select id="kind"><option value="">All sources</option></select></label>
         <label>Outcome<select id="outcome">
             <option value="">All outcomes</option>
@@ -51,6 +53,7 @@
             <option value="">All hearings</option>
           </select></label
         >
+        <button id="surprise" type="button">Pick another match</button>
         <button id="reset" type="button">Clear filters</button>
       </section>
       <div class="workspace">
@@ -80,7 +83,7 @@
           Correspondence outside the cited material may exist. The counts describe only the examples selected here and cannot establish a response rate.
         </p>
       </details>
-    <p><a href="https://www.ourcommons.ca/committees/en/OGGO/Meetings">Browse the committee’s full meeting list</a> for other dates and transcripts. <a href="./receipts.json">Download this selection (JSON)</a>.</p>
+    <p><a href="./hearings/">Search the larger meeting directory</a> for other dates and transcripts. <a href="./receipts.json">Download this selection (JSON)</a>.</p>
     <p><a href="https://coolcode.ca/hansardlines/">Find a phrase in House debates</a> to see which speaker used it and read the original intervention. Committee evidence and chamber debate have separate transcripts.</p></main>
     <footer>
       <a href="https://coolcode.ca/evidencelab/"

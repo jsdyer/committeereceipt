@@ -32,6 +32,12 @@ def main():
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.wait_for_selector("#receipt h2")
+                page.locator("#committee").select_option("INDU")
+                page.locator("#year").select_option("2021")
+                page.locator("#search").fill("Videotron")
+                assert "100 gigabytes" in page.locator("#receipt").inner_text()
+                page.locator("#reset").click()
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/#budget-timing")
                 assert "$14 billion" in page.locator("#receipt").inner_text()
                 assert page.locator(".documents a").nth(1).get_attribute("href").endswith("#Int-13529471")
                 page.locator("#year").select_option("2023")
@@ -53,6 +59,8 @@ def main():
                 assert "ineligible CERB" in page.locator("#receipt h2").inner_text()
                 page.locator("#outcome").select_option("")
                 page.locator("#search").fill("Phoenix")
+                assert page.locator("#records a").count() == 3
+                page.locator('#records a[href="#phoenix-backlog"]').click()
                 assert "Phoenix" in page.locator("#receipt h2").inner_text()
                 page.locator("#search").fill("")
                 page.locator('#records a[href="#tugboat-legal-costs"]').click()
@@ -63,6 +71,25 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/hearings/?q=Canada+Post")
+                page.wait_for_selector("#bars button")
+                assert page.locator(".hit").count()==25
+                page.click("#more")
+                assert page.locator(".hit").count()>25
+                page.locator("#bars button").first.click()
+                assert "committee=" in page.url
+                page.go_back()
+                assert page.locator("#committee").input_value()==""
+                page.click("#clear")
+                page.check("#reviewed")
+                assert page.locator(".hit").count()==22
+                page.fill("#q","no such meeting")
+                assert "No matching" in page.inner_text("#count")
+                page.fill("#q","")
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.locator(".hit>a").first.click()
+                assert "Check the original wording" in page.inner_text("article")
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, source data, interactive filters and mobile layout")

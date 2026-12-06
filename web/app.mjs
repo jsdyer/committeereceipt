@@ -1,4 +1,4 @@
-import { elapsed, filterCases, statuses, kinds, kind, session, hearingKey } from "./model.mjs";
+import { elapsed, filterCases, statuses, kinds, kind, session, hearingKey, committee } from "./model.mjs";
 const $ = (id) => document.getElementById(id);
 const make = (tag, text, cls) => {
   const n = document.createElement(tag);
@@ -21,6 +21,7 @@ const pretty = (s) =>
 let data,
   selected = location.hash.slice(1);
 let filtered = [];
+const names={OGGO:"Government Operations and Estimates", ETHI:"Access to Information, Privacy and Ethics", INDU:"Industry", PACP:"Public Accounts", FINA:"Finance", TRAN:"Transport, Infrastructure and Communities"};
 function drawReceipt(c) {
   const out = $("receipt");
   out.replaceChildren();
@@ -36,7 +37,7 @@ function drawReceipt(c) {
   }
   const status = make("p", kinds[kind(c)] + " · " + statuses[c.status], "status " + c.status);
   const head = make("div", undefined, "detail-head");
-  head.append(status, link("Link to exchange", "#" + c.id));
+  head.append(status, link("Permanent page ↗", "./exchanges/" + c.id + "/"));
   const days = elapsed(c.hearing, c.reply);
   const dates = make("dl", undefined, "dates");
   for (const [k, v] of c.spoken ? [["Hearing", pretty(c.hearing)], ["Answered by", c.respondent], ["Source", "Oral testimony"]] : [
@@ -55,7 +56,7 @@ function drawReceipt(c) {
     head,
     make("h2", c.title),
     make("p", "Asked by " + c.speaker + " · " + c.organization, "byline"),
-    make("p", "OGGO · Parliament and session " + session(c) + " · Meeting " + c.meeting, "meta"),
+    make("p", names[committee(c)] + " (" + committee(c) + ") · Parliament and session " + session(c) + " · Meeting " + c.meeting, "meta"),
     dates,
     make("h3", "Question"),
     make("p", c.question),
@@ -78,10 +79,20 @@ function drawReceipt(c) {
   for (const more of c.extra) source.append(link(more.label, more.url));
   source.append(make("p", c.locator + " Reviewed " + pretty(c.reviewed) + ".", "meta"));
   out.append(source);
+  const related=data.cases.filter(other=>other.id!==c.id && hearingKey(other)===hearingKey(c));
+  if(related.length){
+    out.append(make("h3","More from this hearing"));
+    const list=make("ul");
+    for(const row of related){
+      const li=make("li");li.append(link(row.title,"#"+row.id));list.append(li);
+    }
+    out.append(list);
+  }
+  out.append(link("Find more "+committee(c)+" transcripts","./hearings/?committee="+committee(c)));
 }
 function draw() {
   filtered = filterCases(
-    data.cases,
+    data.cases.filter(c=>!$("committee").value || committee(c)===$("committee").value),
     $("search").value,
     $("outcome").value,
     $("meeting").value,
@@ -92,6 +103,7 @@ function draw() {
     selected = filtered[0]?.id || "";
   $("count").textContent =
     filtered.length + " " + (filtered.length === 1 ? "exchange" : "exchanges");
+  $("surprise").disabled=filtered.length<2;
   const list = $("records");
   list.replaceChildren();
   for (const c of filtered) {
@@ -128,14 +140,14 @@ function hearings() {
   const seen = new Set();
   for (const c of data.cases) {
     const key = hearingKey(c);
-    if (seen.has(key) || !c.hearing.startsWith($("year").value)) continue;
+    if (($("committee").value && committee(c)!==$("committee").value) || seen.has(key) || !c.hearing.startsWith($("year").value)) continue;
     seen.add(key);
-    select.append(new Option(pretty(c.hearing) + " · No. " + c.meeting, key));
+    select.append(new Option(committee(c)+" · "+pretty(c.hearing) + " · No. " + c.meeting, key));
   }
   select.value = seen.has(previous) ? previous : "";
 }
 function reset(id = "") {
-  for (const key of ["search", "year", "outcome", "kind", "meeting"]) $(key).value = "";
+  for (const key of ["search", "year", "outcome", "kind", "committee", "meeting"]) $(key).value = "";
   selected = id;
   hearings();
   draw();
@@ -154,8 +166,10 @@ try {
   data = await response.json();
   data.cases.sort((a,b) => b.hearing.localeCompare(a.hearing));
   const years = [...new Set(data.cases.map(c => c.hearing.slice(0,4)))];
-  $("coverage").textContent = data.cases.length + " selected questions · " +
-    new Set(data.cases.map(hearingKey)).size + " hearings · " + [...years].reverse().join(", ");
+  const codes=[...new Set(data.cases.map(committee))].sort();
+  $("coverage").textContent = "We selected individual questions from "+new Set(data.cases.map(hearingKey)).size+
+    " hearings across "+codes.length+" committees, "+years.at(-1)+"–"+years[0]+". Each entry links to the evidence we checked.";
+  for(const code of codes)$("committee").add(new Option(code+" · "+names[code],code));
   for (const y of years) $("year").append(new Option(y, y));
   for (const [k, v] of Object.entries(statuses)) $("outcome").append(new Option(v, k));
   for (const [k, v] of Object.entries(kinds)) {
@@ -170,7 +184,14 @@ try {
   }
   $("search").oninput = changed;
   $("outcome").onchange = $("meeting").onchange = $("kind").onchange = changed;
-  $("year").onchange = () => { hearings(); changed(); };
+  $("committee").onchange = $("year").onchange = () => { hearings(); changed(); };
+  $("surprise").onclick=()=>{
+    const others=filtered.filter(c=>c.id!==selected);
+    if(!others.length)return;
+    selected=others[Math.floor(Math.random()*others.length)].id;
+    history.replaceState(null,"","#"+selected);
+    draw();$("records").querySelector("[aria-current]")?.scrollIntoView({block:"nearest"});focusReceipt();
+  };
   $("reset").onclick = () => {
     reset();
     changed();

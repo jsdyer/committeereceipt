@@ -2,15 +2,17 @@
 
 [Open Committee Receipt](https://coolcode.ca/committeereceipt/) · [CoolCode](https://coolcode.ca/)
 
-Read what a Canadian MP asked, what the witness or department said, and what period the answer describes. Search the summaries or filter by year, answer source, outcome and hearing. Open either side of the exchange in the official record. Copy the exchange link to return to that example.
+Explore [60 selected questions](https://coolcode.ca/committeereceipt/exchanges/) or [search the subjects of 4,999 meetings](https://coolcode.ca/committeereceipt/hearings/). The summaries follow individual questions into testimony or written replies. The wider directory links to Parliament’s transcripts.
 
 <!-- coolcode:guide -->
-Choose 2026 to see how the budget officer’s staff traced $14 billion in planned spending into the estimates. Choose written follow-ups and search for the procurement ombudsman to find two recommendation counts on page 5, four days after the question. Each entry links to the MP’s words and identifies the limits of the answer.
+Start with the Information Commissioner’s example of a week of email, VIA Rail’s track ownership or Google’s answer about scam advertising. Follow related questions in the same hearing. For a wider search, open the transcript directory and try Canada Post. Select a committee bar to narrow the results, then open a subject at Parliament.
 <!-- /coolcode:guide -->
 
 ## Collection and sources
 
-The index covers 21 selected questions in 12 hearings of the Standing Committee on Government Operations and Estimates (OGGO). There are 13 matches to written replies, seven spoken answers and one scoped search without a match. The selection has gaps, including all of 2021. It cannot establish committee-wide response rates. Browse [all OGGO meetings](https://www.ourcommons.ca/committees/en/OGGO/Meetings) for other dates.
+The reviewed selection covers 60 questions in 22 hearings across six committees. It includes 13 matches to written replies, 46 spoken answers and one scoped search without a match. These examples cannot establish committee-wide response rates. Each exchange has its own permanent page with dates, links and caveats. The original hash links still open the interactive list.
+
+On December 6, 2026 we added 39 exchanges from ten hearings, including the 2021 Industry hearings on broadband and the proposed Rogers–Shaw transaction. Other additions cover access requests, personalized pricing, Google advertising, service complaints, used goods, monetary policy, VIA Rail, ports and federal payroll. The table below describes the original 21 questions from Government Operations and Estimates.
 
 The original nine questions from 2020 were reviewed November 19, 2026. Twelve additions were reviewed December 4, 2026. Each row carries its own review date. The collection date reflects the latest additions.
 
@@ -34,6 +36,12 @@ Spoken entries link separately to the question and the witness’s answer in the
 Every entry in [the source index](web/receipts.json) includes the member, organization, hearing date, transcript anchor, question paraphrase and measurement scope. Written answers include an exact PDF page and paragraph description. The question-to-reply interval uses calendar days from the hearing to the date on the covering letter or email. Undated answers have an unknown interval. A hearing date printed on a response is insufficient to date its transmission. The official 2020 indexes are the [supplementary estimates study](https://www.ourcommons.ca/committees/en/OGGO/StudyActivity?studyActivityId=10794043) and [pandemic response study](https://www.ourcommons.ca/committees/en/OGGO/StudyActivity?studyActivityId=10820909).
 
 The CRA eligibility entry records a specific search of the CRA and employment department follow-ups for the May 11 hearing linked from the pandemic study. The CRA paper mentions two further undertakings without identifying them. This review could not associate either with the estimate. The review says nothing about private correspondence or materials outside the stated scope.
+
+## Wider meeting directory
+
+The December 6, 2026 snapshot indexes 4,999 dated meetings with English Evidence links. We checked 98 official session lists for 25 House committees across 43-1, 43-2, 44-1 and 45-1. Science and Research began in 44-1. The source links appear under Coverage in the directory. A meeting can have several subjects. The bars count each meeting once, including organizational meetings if they have a transcript. Committee names in the filter follow the latest session. Individual results retain the name on the session list. The search covers dates, names, codes and listed subjects. It does not search the full spoken text. These links come from meeting lists. Only the selected summaries received an individual reading.
+
+To refresh manually, run `python scripts/import_meetings.py /path/to/new-empty-cache YYYY-MM-DD` with the check date. This downloads the public meeting lists and replaces web/meetings.json after parsing and checking for missing meetings. Use a fresh cache for each review. Check committee names, dates and sample transcript links, update coverage text here and rerun tests. Review CODES and SESSIONS for new committees or sessions. The normal build runs offline, checks each summarized exchange against the directory and emits a sitemap, permanent pages and a transcript search page. No background schedule or user uploads are involved.
 
 ## Working with the records
 

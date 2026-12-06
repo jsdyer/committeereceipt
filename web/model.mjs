@@ -24,7 +24,7 @@ export const kinds = {
 };
 export const kind = (c) => c.spoken ? "spoken" : c.document ? "written" : "missing";
 export const session = (c) => c.transcript.split("/en/")[1].split("/")[0];
-export const hearingKey = (c) => session(c) + "/" + c.meeting;
+export const hearingKey = (c) => (committee(c) === "OGGO" ? "" : committee(c) + "/") + session(c) + "/" + c.meeting;
 
 export function filterCases(cases, query, status, meeting, year, source) {
   const words = plain(query).trim().split(/\s+/);
@@ -39,6 +39,8 @@ export function filterCases(cases, query, status, meeting, year, source) {
     const text = plain(
       [
         c.title,
+        committee(c),
+        c.id.replaceAll("-", " "),
         c.respondent,
         kinds[kind(c)],
         session(c),
@@ -54,4 +56,34 @@ export function filterCases(cases, query, status, meeting, year, source) {
     );
     return words.every((w) => text.includes(w));
   });
+}
+
+export const committee = c => c.transcript.split('/')[6];
+export const evidence = r => 'https://www.ourcommons.ca/DocumentViewer/en/' +
+  r.session + '/' + r.code + '/meeting-' + r.number + '/evidence';
+export function terms(text) {
+  return plain(text).replace(/[^a-z0-9]+/g,' ').trim().split(/\s+/).filter(Boolean);
+}
+export function directoryRows(directory, cases) {
+  const reviewed = new Map();
+  for (const c of cases) {
+    const key = c.transcript.split('#')[0];
+    if (!reviewed.has(key)) reviewed.set(key,[]);
+    reviewed.get(key).push(c);
+  }
+  return directory.meetings.map(r => {
+    const name=directory.committees[r.code][r.session];
+    const text=terms([r.day, r.code, name, r.session, ...r.topics].join(' ')).join(' ');
+    return {...r,name,text,answers:reviewed.get(evidence(r)) ?? []};
+  });
+}
+export function findMeetings(rows,query,year,code,reviewed) {
+  const words=terms(query), counts=new Map(), matches=[];
+  for(const row of rows) {
+    if(!row.day.startsWith(year) || (reviewed && !row.answers.length) ||
+      !words.every(w=>row.text.includes(w)))continue;
+    counts.set(row.code,(counts.get(row.code)||0)+1);
+    if(!code || row.code===code)matches.push(row);
+  }
+  return {counts,matches};
 }

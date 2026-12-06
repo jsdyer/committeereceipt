@@ -59,4 +59,18 @@ class BuildTests(unittest.TestCase):
         self.assertEqual((self.root / "dist/index.html").read_bytes(), existing)
 
 
+
+class DirectoryTests(unittest.TestCase):
+    def test_meeting_parser_collapses_responsive_duplicate_subjects(self):
+        from import_meetings import Listing
+        parser=Listing()
+        parser.feed("""<div class="accordion-item meeting-item-2025-01-01">
+            <div class="studies-activities-item">A &amp; B</div>
+            <div class="studies-activities-item">A &amp; B</div>
+            <div class="studies-activities-item">C</div>
+            <a class="btn btn-meeting-evidence" href="//www.ourcommons.ca/DocumentViewer/en/44-1/ETHI/meeting-3/evidence">Evidence</a></div>
+            <div class="accordion-item meeting-item-2025-01-03">No transcript</div>""")
+        self.assertEqual(parser.rows,[dict(day="2025-01-01",session="44-1",code="ETHI",number=3,topics=["A & B","C"])])
+
+
 if __name__ == "__main__": unittest.main()

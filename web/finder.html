@@ -1,0 +1,24 @@
+<p class="meta">@dates@</p>
+<nav class="examples" aria-label="Try a subject"><strong>What did committees discuss?</strong>
+<a href="?q=Canada+Post">Canada Post</a><a href="?q=ArriveCAN">ArriveCAN</a>
+<a href="?q=artificial+intelligence">Artificial intelligence</a><a href="?q=air+passenger">Air passengers</a>
+<a href="?q=access+to+information">Access to information</a><a href="?q=food+prices">Food prices</a></nav>
+<form class="filters" id="filters" hidden>
+<label>Subject, committee or date<input id="q" type="search" placeholder="Try broadband or 2021-03"></label>
+<label>Year<select id="year"><option value="">All years</option></select></label>
+<label>Committee<select id="committee"><option value="">All committees</option></select></label>
+<label><input type="checkbox" id="reviewed"> Only hearings with a reviewed exchange</label>
+<button type="button" id="clear">Clear filters</button><a id="share">Link to this search</a>
+</form>
+<p id="count" role="status">Loading the saved meeting lists…</p>
+<div class="workspace">
+<section class="index" id="ranking" hidden><h2>Meetings by committee</h2>
+<p class="meta">Choose a bar to narrow the list. Counts follow your words, year and review filter across all committees.</p>
+<div id="bars"></div></section>
+<section id="hits" aria-label="Meeting transcripts"><div id="list"></div><button hidden id="more">Show more meetings</button></section>
+</div>
+<details><summary>Coverage and official meeting lists</summary>
+<p>We saved the meetings with an English Evidence link on the lists below. One meeting can cover several subjects and appears once in the count. The directory searches those titles, dates and committee names. It cannot search every spoken word, witness or document. Use your browser’s Find command inside a transcript for that.</p>
+<p>The first number identifies a Parliament and the second its session. The Industry committee changed names. Science and Research first appears in the 44th Parliament. Meetings without a published evidence link and committees outside these lists are absent. Parliament may add or revise transcripts after our check.</p>
+<ul>@sources@</ul><a href="../meetings.json">Download the directory (JSON)</a></details>
+<noscript>Turn on JavaScript to filter this directory, or open the official meeting lists above and the <a href="../exchanges/">reviewed answers</a>.</noscript>

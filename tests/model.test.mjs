@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { filterCases, elapsed, statuses, kind, hearingKey } from "../web/model.mjs";
+import { filterCases, elapsed, statuses, kind, hearingKey, directoryRows, findMeetings, evidence } from "../web/model.mjs";
 const { cases } = JSON.parse(
   readFileSync(new URL("../web/receipts.json", import.meta.url)),
 );
@@ -39,11 +39,25 @@ test("Every exchange identifies its evidence and review date", () => {
 });
 
 test("Meeting numbers repeat across sessions and answer sources remain distinct", () => {
-  assert.equal(new Set(cases.map(hearingKey)).size, 12);
+  assert.equal(new Set(cases.map(hearingKey)).size, 22);
   assert.equal(new Set(cases.map(c => c.id)).size, cases.length);
   assert.equal(filterCases(cases, "", "", "45-1/10")[0].id, "postal-parcels");
   assert.equal(filterCases(cases, "", "", "43-1/10")[0].hearing, "2020-05-08");
   assert.equal(filterCases(cases, "Bernier", "", "", "2026", "spoken").length, 2);
   assert.equal(filterCases(cases, "", "", "", "2026", "written").length, 0);
-  assert.equal(filterCases(cases, "", "", "", "", "spoken").length, 7);
+  assert.equal(filterCases(cases, "", "", "", "", "spoken").length, 46);
+});
+
+test("the wider directory counts meetings once and links reviewed interventions",()=>{
+  const directory=JSON.parse(readFileSync(new URL("../web/meetings.json",import.meta.url)));
+  const rows=directoryRows(directory,cases);
+  assert.equal(new Set(rows.map(evidence)).size,rows.length);
+  assert.equal(rows.flatMap(r=>r.answers).length,cases.length);
+  assert.equal(findMeetings(rows,"","","",true).matches.length,22);
+  const old=findMeetings(rows,"shaw","2021","INDU",true);
+  assert.ok(old.matches.some(r=>r.answers.some(c=>c.id==="rogers-5g")));
+  const postal=findMeetings(rows,"CANADA   post","","OGGO",false);
+  assert.ok(postal.matches.length>0);
+  assert.equal(postal.counts.get("OGGO"),postal.matches.length);
+  assert.ok(postal.matches.every(r=>r.code==="OGGO"));
 });
