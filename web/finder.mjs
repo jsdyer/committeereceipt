@@ -40,17 +40,17 @@ try {
   }
   function draw(save='replace'){
     const code=$('committee').value;
-    const result=findMeetings(rows,$('q').value,$('year').value,code,$('reviewed').checked);
+    const result=findMeetings(rows,$('q').value,$('year').value,code,$('reviewed').checked,$('broad').checked);
     matches=result.matches;
     const query=new URLSearchParams();
     for(const key of ['q','year','committee'])if($(key).value)query.set(key,$(key).value);
-    if($('reviewed').checked)query.set('reviewed','1');
+    for(const key of ['reviewed','broad'])if($(key).checked)query.set(key,'1');
     const href=location.pathname+(query.size?'?'+query:'');
     if(save)history[save+'State'](null,'',href);
     $('share').href=href;
     $('count').textContent=matches.length?fmt(matches.length)+' matching '+(matches.length===1?'meeting':'meetings')+
       (code?' · '+code:'')+' · Choose a subject to read the transcript.':
-      'No matching meeting. Try fewer words, another year or all committees.';
+      'No matching meeting. Try matching words separately, another year or all committees.';
     const ranked=[...result.counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
     $('bars').replaceChildren();
     for(const [key,count] of ranked){
@@ -74,7 +74,7 @@ try {
       $(key).value=params.get(key)||'';
       if($(key).selectedIndex<0)$(key).value='';
     }
-    $('reviewed').checked=params.get('reviewed')==='1';
+    for(const key of ['reviewed','broad'])$(key).checked=params.get(key)==='1';
     draw(false);
   }
   $('count').tabIndex=-1;
@@ -84,7 +84,7 @@ try {
   };
   $('filters').onsubmit=e=>e.preventDefault();
   $('q').oninput=()=>draw();
-  for(const id of ['year','committee','reviewed'])$(id).onchange=()=>draw('push');
+  for(const id of ['year','committee','reviewed','broad'])$(id).onchange=()=>draw('push');
   $('clear').onclick=()=>{$('filters').reset();draw('push');$('q').focus()};
   addEventListener('popstate',restore);
   restore();$('filters').hidden=false;

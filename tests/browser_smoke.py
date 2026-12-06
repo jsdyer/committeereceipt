@@ -73,6 +73,9 @@ def main():
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/hearings/?q=Canada+Post")
                 page.wait_for_selector("#bars button")
+                assert page.locator(".hit").count()==7
+                page.check("#broad")
+                assert "broad=1" in page.url
                 assert page.locator(".hit").count()==25
                 page.click("#more")
                 assert page.locator(".hit").count()>25

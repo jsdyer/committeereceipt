@@ -58,6 +58,8 @@ test("the wider directory counts meetings once and links reviewed interventions"
   assert.ok(old.matches.some(r=>r.answers.some(c=>c.id==="rogers-5g")));
   const postal=findMeetings(rows,"CANADA   post","","OGGO",false);
   assert.ok(postal.matches.length>0);
+  assert.equal(findMeetings(rows,"Canada Post","","",false).matches.length,7);
+  assert.equal(findMeetings(rows,"Canada Post","","",false,true).matches.length,42);
   assert.equal(postal.counts.get("OGGO"),postal.matches.length);
   assert.ok(postal.matches.every(r=>r.code==="OGGO"));
 });

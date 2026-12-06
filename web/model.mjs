@@ -74,14 +74,15 @@ export function directoryRows(directory, cases) {
   return directory.meetings.map(r => {
     const name=directory.committees[r.code][r.session];
     const text=terms([r.day, r.code, name, r.session, ...r.topics].join(' ')).join(' ');
-    return {...r,name,text,answers:reviewed.get(evidence(r)) ?? []};
+    const fields=[r.day, r.code, r.session, ...r.topics].map(t=>terms(t).join(' '));
+    return {...r,name,text,fields,answers:reviewed.get(evidence(r)) ?? []};
   });
 }
-export function findMeetings(rows,query,year,code,reviewed) {
-  const words=terms(query), counts=new Map(), matches=[];
+export function findMeetings(rows,query,year,code,reviewed,broad=false) {
+  const words=terms(query), phrase=words.join(' '), counts=new Map(), matches=[];
   for(const row of rows) {
     if(!row.day.startsWith(year) || (reviewed && !row.answers.length) ||
-      !words.every(w=>row.text.includes(w)))continue;
+      !(broad ? words.every(w=>row.text.includes(w)) : row.fields.some(f=>f.includes(phrase))))continue;
     counts.set(row.code,(counts.get(row.code)||0)+1);
     if(!code || row.code===code)matches.push(row);
   }
